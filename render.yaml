@@ -1,0 +1,35 @@
+# One-click setup for Render.com (New + -> Blueprint -> pick this repository)
+services:
+  - type: web
+    name: bha-social-hub
+    runtime: docker
+    plan: starter          # needed for the persistent disk below (~$7/month)
+    region: singapore      # closest Render region to Pakistan
+    healthCheckPath: /health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: TIMEZONE
+        value: Asia/Karachi
+      - key: DASHBOARD_PASSWORD
+        generateValue: true
+      - key: CONNECTOR_SECRET
+        generateValue: true
+      - key: TIKTOK_PRIVACY
+        value: SELF_ONLY
+      - key: META_APP_ID
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+      - key: TIKTOK_CLIENT_KEY
+        sync: false
+      - key: TIKTOK_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
